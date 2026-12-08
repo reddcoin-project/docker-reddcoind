@@ -5,6 +5,31 @@ Notes for the `reddcoincore/reddcoind` images built from this repo, newest first
 Reddcoin Core itself, see the [upstream releases](https://github.com/reddcoin-project/reddcoin/releases).
 
 
+## v4.22.9.6
+
+Packages [Reddcoin Core v4.22.9.6](https://github.com/reddcoin-project/reddcoin/releases/tag/v4.22.9.6).
+The image itself is unchanged from v4.22.9.5; everything below comes from Reddcoin Core. See the upstream
+release for the full list, including the HD accounts and BIP39 wallet changes.
+
+### Action required
+
+* **Upgrade every node.** This release enforces consensus rules that earlier versions did not check: every
+  output of a proof-of-stake coinbase must pay nothing, and a block's `nBits` must match the retarget rule.
+  Mainnet block 6728799 breaks the first rule. A node that already holds it invalidates it, and every block
+  built on it, when it starts, then follows the chain without it. Expect the node to roll back to height
+  6728798 and resync from there on its first start.
+
+### Changed
+
+* **Berkeley DB wallets are rewritten once on first load.** Each Berkeley DB wallet in the data directory is
+  rewritten the first time this version loads it, to clear leftover process memory from the file and its
+  logs. No passphrase is needed, and earlier versions can still read the rewritten file. Back up
+  `wallet.dat` before the first start if you run a wallet in the container.
+* **`fee_estimates.dat` is discarded once.** The fee estimator is now tuned for 60-second blocks, so the
+  file written by earlier versions is dropped at startup with "incompatible old fee estimation data
+  (non-fatal)", and estimates rebuild from scratch. Downgrading is safe: older versions also start empty.
+
+
 ## v4.22.9.5
 
 Packages [Reddcoin Core v4.22.9.5](https://github.com/reddcoin-project/reddcoin/releases/tag/v4.22.9.5).

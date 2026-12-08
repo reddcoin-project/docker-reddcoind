@@ -64,6 +64,7 @@ This repo builds [`reddcoind`] in an [auditable way](https://github.com/reddcoin
 
 > **NOTE:** For an always up-to-date list see: https://hub.docker.com/repository/docker/reddcoincore/reddcoind/tags
 
+* `v4.22.9.6`
 * `v4.22.9.5`
 * `v4.22.9.4`
 * `v4.22.9`
@@ -80,7 +81,7 @@ This repo builds [`reddcoind`] in an [auditable way](https://github.com/reddcoin
 First pull the image from [Docker Hub]:
 
 ```bash
-docker pull reddcoincore/reddcoind:v4.22.9.5
+docker pull reddcoincore/reddcoind:v4.22.9.6
 ```
 
 > **NOTE:** Running above will automatically choose native architecture of your CPU.
@@ -90,7 +91,7 @@ docker pull reddcoincore/reddcoind:v4.22.9.5
 Or, to pull a specific CPU architecture:
 
 ```bash
-docker pull reddcoincore/reddcoind:v4.22.9.5-arm64v8
+docker pull reddcoincore/reddcoind:v4.22.9.6-arm64v8
 ```
 
 #### Start
@@ -110,7 +111,7 @@ docker run  -it  --rm  --detach \
     -p 18444:18444 \
     -p 28333:28333 \
     --name reddcoind \
-    reddcoincore/reddcoind:v4.22.9.5
+    reddcoincore/reddcoind:v4.22.9.6
 ```
 
 That will run reddcoind such that:
@@ -172,7 +173,7 @@ services:
   reddcoin:
     container_name: reddcoind
     user: 1000:1000
-    image: reddcoincore/reddcoind:v4.22.9.5
+    image: reddcoincore/reddcoind:v4.22.9.6
     volumes:
       - ./reddcoin:/home/reddcoind/.reddcoin
     restart: on-failure
