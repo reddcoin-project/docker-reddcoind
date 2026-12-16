@@ -5,6 +5,23 @@ Notes for the `reddcoincore/reddcoind` images built from this repo, newest first
 Reddcoin Core itself, see the [upstream releases](https://github.com/reddcoin-project/reddcoin/releases).
 
 
+## v4.22.9.7
+
+Packages [Reddcoin Core v4.22.9.7](https://github.com/reddcoin-project/reddcoin/releases/tag/v4.22.9.7).
+The image itself is unchanged from v4.22.9.6; everything below comes from Reddcoin Core.
+
+### Changed
+
+* **Coins left behind by the 4.22.9.6 rollback are removed.** When 4.22.9.6 rolled a node back past mainnet
+  block 6728799, it left the coinbase outputs of that block in the node's coin database. 4.22.9.7 removes
+  them once at startup and doesn't roll back the chain. Coinbase outputs of proof-of-stake blocks are also
+  undone properly in any later reorg.
+* **Checkpoints up to block 6,730,000.** A node now checks block hashes at checkpoint heights while it
+  syncs headers, and stays in initial block download until its tip passes the last checkpoint. A node
+  already on the chain followed since 4.22.9.6 starts up without a reorg.
+* **Headers whose chain work would overflow are refused.**
+
+
 ## v4.22.9.6
 
 Packages [Reddcoin Core v4.22.9.6](https://github.com/reddcoin-project/reddcoin/releases/tag/v4.22.9.6).
