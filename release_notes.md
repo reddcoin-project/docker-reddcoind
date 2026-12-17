@@ -5,6 +5,31 @@ Notes for the `reddcoincore/reddcoind` images built from this repo, newest first
 Reddcoin Core itself, see the [upstream releases](https://github.com/reddcoin-project/reddcoin/releases).
 
 
+## v4.22.9.8
+
+Packages [Reddcoin Core v4.22.9.8](https://github.com/reddcoin-project/reddcoin/releases/tag/v4.22.9.8),
+which is 4.22.9.7 plus one wallet fix. Use it instead of v4.22.9.7. The image itself is unchanged;
+everything below comes from Reddcoin Core.
+
+### Action required
+
+* **Coming from v4.22.9.6 or older, upgrade every node.** For stakers the upgrade is required. Remove
+  `checkpoints=0` from `reddcoin.conf` first if you set it: since 4.22.9.7 a mainnet node refuses to start
+  with it. No reindex is needed. Coming from v4.22.9.7, there is nothing else to do.
+
+* **Rescan if your wallet asks for it.** A wallet with an out-of-date record of one of its staking rewards
+  now logs a warning when it loads, in `debug.log` in the data directory. Until it is rescanned, that reward
+  shows as unconfirmed and part of the balance may be missing. The image does not pass arguments on to
+  `reddcoind`, so add `rescan=1` to `reddcoin.conf`, restart the container, and remove the line once the
+  rescan has finished. The rescan can take a while. Back up your wallets first.
+
+### Fixed
+
+* **A wallet that stopped the node at startup opens again.** Since 4.22.9.6, a wallet holding such an
+  out-of-date record could stop the node with "Assertion failed" in `wallet/wallet.cpp` at every start.
+  No coins were affected.
+
+
 ## v4.22.9.7
 
 Packages [Reddcoin Core v4.22.9.7](https://github.com/reddcoin-project/reddcoin/releases/tag/v4.22.9.7).
